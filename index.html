@@ -4,66 +4,172 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Customer Shopping Behavior Analysis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
-    :root { --bg:#0f172a; --card:#1e293b; --ink:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; padding:3rem 1.25rem; }
-    main { max-width: 860px; margin: 0 auto; }
-    h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin-bottom:.5rem; }
-    .lead { color:var(--muted); margin-bottom:2rem; }
-    .tags { display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:2.5rem; }
-    .tags span { background:var(--card); border:1px solid #334155; padding:.25rem .75rem; border-radius:999px; font-size:.85rem; }
-    h2 { font-size:1.2rem; margin:2rem 0 1rem; }
-    .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:1rem; }
-    a.card { display:block; background:var(--card); border:1px solid #334155; border-radius:12px; padding:1.25rem; color:var(--ink); text-decoration:none; transition:border-color .15s; }
-    a.card:hover { border-color:var(--accent); }
-    a.card strong { display:block; margin-bottom:.25rem; }
-    a.card small { color:var(--muted); }
-    ol { padding-left:1.25rem; color:var(--muted); }
-    ol li { margin-bottom:.4rem; }
-    footer { margin-top:3rem; color:var(--muted); font-size:.85rem; }
+    :root {
+      --paper: #fbfaf7;
+      --ink: #22252a;
+      --muted: #6b6e73;
+      --line: #e5e1d8;
+      --accent: #2f5d50;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Source Sans 3", system-ui, sans-serif;
+      font-size: 17px;
+      line-height: 1.65;
+      padding: 4.5rem 1.5rem 3rem;
+    }
+    main { max-width: 680px; margin: 0 auto; }
+
+    .eyebrow {
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+    h1 {
+      font-family: "Source Serif 4", Georgia, serif;
+      font-weight: 600;
+      font-size: clamp(2rem, 5vw, 2.6rem);
+      line-height: 1.2;
+      margin-bottom: 1.25rem;
+    }
+    .intro { font-size: 1.1rem; color: #3d4046; }
+    .stack { margin-top: 1rem; color: var(--muted); font-size: 0.95rem; }
+
+    section { margin-top: 3.25rem; }
+    h2 {
+      font-family: "Source Serif 4", Georgia, serif;
+      font-weight: 500;
+      font-size: 1.35rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .steps { list-style: none; counter-reset: step; }
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding-left: 2.25rem;
+      margin-bottom: 1rem;
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: 0.05rem;
+      font-family: "Source Serif 4", Georgia, serif;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .steps strong { font-weight: 600; }
+
+    .files { list-style: none; }
+    .files li { border-bottom: 1px solid var(--line); }
+    .files li:first-child { border-top: 1px solid var(--line); }
+    .files a {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      padding: 0.85rem 0.25rem;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .files a:hover .name { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    .files .desc { display: block; color: var(--muted); font-size: 0.92rem; }
+    .files .type {
+      flex-shrink: 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .note { margin-top: 1rem; font-size: 0.92rem; color: var(--muted); }
+
+    footer {
+      margin-top: 4rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--line);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
   </style>
 </head>
 <body>
 <main>
+  <p class="eyebrow">Data Analysis Project</p>
   <h1>Customer Shopping Behavior Analysis</h1>
-  <p class="lead">End-to-end retail analytics project: data preparation and EDA in Python, business queries in SQL, an interactive Power BI dashboard, and a written report with recommendations.</p>
+  <p class="intro">
+    An end-to-end look at retail customer data: cleaning and exploring it in Python,
+    answering business questions with SQL, and presenting the trends in a Power BI
+    dashboard, with a short report of recommendations at the end.
+  </p>
+  <p class="stack">Python · Pandas · SQL · Power BI</p>
 
-  <div class="tags">
-    <span>Python</span><span>Pandas</span><span>SQL</span><span>Power BI</span><span>EDA</span>
-  </div>
+  <section>
+    <h2>Approach</h2>
+    <ol class="steps">
+      <li><strong>Data preparation.</strong> Cleaned the raw dataset and explored it in a Jupyter notebook to understand customers and purchases.</li>
+      <li><strong>SQL analysis.</strong> Wrote queries on customer segments, loyalty and the factors that drive purchases.</li>
+      <li><strong>Dashboard.</strong> Built an interactive Power BI dashboard to surface the key trends.</li>
+      <li><strong>Reporting.</strong> Summarised the findings in a report and presentation with business recommendations.</li>
+    </ol>
+  </section>
 
-  <h2>Workflow</h2>
-  <ol>
-    <li><strong>Python:</strong> data cleaning, preparation and exploratory analysis.</li>
-    <li><strong>SQL:</strong> queries on customer segments, loyalty and purchase drivers.</li>
-    <li><strong>Power BI:</strong> interactive dashboard of key trends.</li>
-    <li><strong>Reporting:</strong> report and presentation with business recommendations.</li>
-  </ol>
+  <section>
+    <h2>Files</h2>
+    <ul class="files">
+      <li>
+        <a href="Customer%20Shopping%20Behavior%20Analysis.pdf" target="_blank" rel="noopener">
+          <span><span class="name">Analysis report</span><span class="desc">Findings and recommendations</span></span>
+          <span class="type">PDF</span>
+        </a>
+      </li>
+      <li>
+        <a href="Business%20Problem%20Document.pdf" target="_blank" rel="noopener">
+          <span><span class="name">Business problem</span><span class="desc">The questions this project set out to answer</span></span>
+          <span class="type">PDF</span>
+        </a>
+      </li>
+      <li>
+        <a href="customer_behavior_sql_queries.sql" target="_blank" rel="noopener">
+          <span><span class="name">SQL queries</span><span class="desc">Segment, loyalty and purchase-driver analysis</span></span>
+          <span class="type">SQL</span>
+        </a>
+      </li>
+      <li>
+        <a href="Customer-Shopping-Behavior-Analysis.pptx">
+          <span><span class="name">Presentation</span><span class="desc">Summary slides</span></span>
+          <span class="type">PPTX</span>
+        </a>
+      </li>
+      <li>
+        <a href="customer_behavior_dashboard.pbix">
+          <span><span class="name">Power BI dashboard</span><span class="desc">Open in Power BI Desktop</span></span>
+          <span class="type">PBIX</span>
+        </a>
+      </li>
+      <li>
+        <a href="customer_shopping_behavior.csv">
+          <span><span class="name">Dataset</span><span class="desc">Raw customer shopping data</span></span>
+          <span class="type">CSV</span>
+        </a>
+      </li>
+    </ul>
+    <p class="note">The presentation, dashboard and dataset download when clicked. The Python notebook is in the GitHub repository.</p>
+  </section>
 
-  <h2>Project files</h2>
-  <div class="grid">
-    <a class="card" href="Customer%20Shopping%20Behavior%20Analysis.pdf" target="_blank">
-      <strong>📄 Analysis Report</strong><small>Findings and recommendations (PDF)</small>
-    </a>
-    <a class="card" href="Business%20Problem%20Document.pdf" target="_blank">
-      <strong>🎯 Business Problem</strong><small>Problem statement (PDF)</small>
-    </a>
-    <a class="card" href="customer_behavior_sql_queries.sql" target="_blank">
-      <strong>🗄️ SQL Queries</strong><small>Business analysis queries</small>
-    </a>
-    <a class="card" href="Customer-Shopping-Behavior-Analysis.pptx">
-      <strong>📊 Presentation</strong><small>Slides (download .pptx)</small>
-    </a>
-    <a class="card" href="customer_behavior_dashboard.pbix">
-      <strong>📈 Power BI Dashboard</strong><small>Download .pbix (open in Power BI Desktop)</small>
-    </a>
-    <a class="card" href="customer_shopping_behavior.csv">
-      <strong>🧾 Dataset</strong><small>Raw data (CSV)</small>
-    </a>
-  </div>
-
-  <footer>Python notebook: <code>Customer_Shopping_Behavior_Analysis.ipynb</code>, viewable on the GitHub repository.</footer>
+  <footer>Customer Shopping Behavior Analysis</footer>
 </main>
 </body>
 </html>
